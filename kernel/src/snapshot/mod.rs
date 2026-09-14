@@ -1661,9 +1661,8 @@ impl Snapshot {
     ///
     /// # Errors
     ///
-    /// Returns an error if Kernel does not support reading or writing the table, if Kernel does
-    /// not support standalone checkpoints for the table (adaptiveMetadata), or if the snapshot is
-    /// not published.
+    /// Returns an error if Kernel does not support standalone checkpoints for the table
+    /// (adaptiveMetadata), or if the snapshot is not published.
     pub fn create_checkpoint_writer(
         self: Arc<Self>,
         engine: &dyn Engine,
@@ -1810,8 +1809,6 @@ impl Snapshot {
                 .record("outcome", ChecksumWriteOutcome::AlreadyExists.as_ref());
             return Ok((ChecksumWriteResult::AlreadyExists, Arc::clone(self)));
         }
-
-        self.table_configuration().ensure_read_write_supported()?;
 
         let crc = self.resolve_crc_for_write(engine, &tracing::Span::current())?;
 
@@ -1990,7 +1987,6 @@ impl Snapshot {
     ///   write sidecar files.
     ///
     /// # Errors
-    /// - If Kernel does not support reading or writing the table.
     /// - If the table has adaptiveMetadata enabled: Kernel does not yet support standalone
     ///   checkpoints for such tables.
     /// - If `CheckpointSpec::V2` is used but the table does not support the `v2Checkpoint` feature.
