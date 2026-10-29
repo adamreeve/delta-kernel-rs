@@ -2111,6 +2111,12 @@ pub enum PrimitiveType {
     Timestamp,
     #[serde(rename = "timestamp_ntz")]
     TimestampNtz,
+    #[cfg(feature = "nanosecond-timestamps")]
+    #[serde(rename = "timestamp_nanos")]
+    TimestampNanos,
+    #[cfg(feature = "nanosecond-timestamps")]
+    #[serde(rename = "timestamp_nanos_ntz")]
+    TimestampNanosNtz,
     Void,
     /// Day-time interval: a signed count of microseconds with an ANSI qualifier.
     #[serde(serialize_with = "serialize_interval_day_time", untagged)]
@@ -2469,6 +2475,10 @@ impl<'de> serde::Deserialize<'de> for PrimitiveType {
             "date" => Ok(PrimitiveType::Date),
             "timestamp" => Ok(PrimitiveType::Timestamp),
             "timestamp_ntz" => Ok(PrimitiveType::TimestampNtz),
+            #[cfg(feature = "nanosecond-timestamps")]
+            "timestamp_nanos" => Ok(PrimitiveType::TimestampNanos),
+            #[cfg(feature = "nanosecond-timestamps")]
+            "timestamp_nanos_ntz" => Ok(PrimitiveType::TimestampNanosNtz),
             "void" => Ok(PrimitiveType::Void),
             // Accept canonical and narrowed interval spellings
             s if s.starts_with("interval ") => {
@@ -2553,6 +2563,10 @@ impl Display for PrimitiveType {
             PrimitiveType::TimestampNtz => write!(f, "timestamp_ntz"),
             PrimitiveType::IntervalYearMonth(dtype) => write!(f, "{dtype}"),
             PrimitiveType::IntervalDayTime(dtype) => write!(f, "{dtype}"),
+            #[cfg(feature = "nanosecond-timestamps")]
+            PrimitiveType::TimestampNanos => write!(f, "timestamp_nanos"),
+            #[cfg(feature = "nanosecond-timestamps")]
+            PrimitiveType::TimestampNanosNtz => write!(f, "timestamp_nanos_ntz"),
             PrimitiveType::Decimal(dtype) => {
                 write!(f, "decimal({},{})", dtype.precision(), dtype.scale())
             }
@@ -2728,6 +2742,10 @@ impl DataType {
     pub const DATE: Self = DataType::Primitive(PrimitiveType::Date);
     pub const TIMESTAMP: Self = DataType::Primitive(PrimitiveType::Timestamp);
     pub const TIMESTAMP_NTZ: Self = DataType::Primitive(PrimitiveType::TimestampNtz);
+    #[cfg(feature = "nanosecond-timestamps")]
+    pub const TIMESTAMP_NANOS: Self = DataType::Primitive(PrimitiveType::TimestampNanos);
+    #[cfg(feature = "nanosecond-timestamps")]
+    pub const TIMESTAMP_NANOS_NTZ: Self = DataType::Primitive(PrimitiveType::TimestampNanosNtz);
     pub const VOID: Self = DataType::Primitive(PrimitiveType::Void);
     /// ANSI `INTERVAL YEAR`, stored as a signed month count aligned to whole years.
     pub const INTERVAL_YEAR: Self = DataType::Primitive(PrimitiveType::IntervalYearMonth(
