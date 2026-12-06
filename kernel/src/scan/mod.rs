@@ -19,6 +19,7 @@
 //! Read every column using an existing snapshot and engine:
 //!
 //! ```no_run
+//! # use buoyant_kernel as delta_kernel;
 //! # use std::sync::Arc;
 //! # use delta_kernel::{Engine, Result, SnapshotRef};
 //! # fn read(snapshot: SnapshotRef, engine: Arc<dyn Engine>) -> Result<()> {
@@ -1766,6 +1767,7 @@ impl Scan {
     ///
     /// ```no_run
     /// # use std::sync::Arc;
+    /// # use buoyant_kernel as delta_kernel;
     /// # use delta_kernel::Engine;
     /// # use delta_kernel::scan::{AfterSequentialScanMetadata, ParallelScanMetadata};
     /// # use delta_kernel::Snapshot;
