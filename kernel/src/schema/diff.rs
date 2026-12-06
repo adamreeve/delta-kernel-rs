@@ -9,12 +9,15 @@
 
 use std::collections::{HashMap, HashSet};
 
+use delta_kernel_derive::internal_api;
+
 use super::{
     ColumnMetadataKey, ColumnName, DataType, MetadataKey, MetadataValue, StructField, StructType,
 };
 use crate::expressions::joined_column_name;
 
 /// Represents the difference between two schemas
+#[internal_api]
 #[derive(Debug, Clone, PartialEq)]
 pub(crate) struct SchemaDiff {
     /// Fields that were added in the new schema
