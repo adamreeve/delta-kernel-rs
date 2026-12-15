@@ -4,6 +4,8 @@ mod clustering;
 mod column_mapping;
 mod ctas;
 mod file;
+#[cfg(feature = "float16-in-dev")]
+mod float16;
 mod iceberg_compat;
 mod iceberg_native_v4;
 mod ict;
