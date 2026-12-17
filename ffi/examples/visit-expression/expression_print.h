@@ -165,6 +165,9 @@ void print_tree_helper(ExpressionItem ref, int depth) {
         case Byte:
           printf("Byte(%hhd)\n", lit->value.byte_data);
           break;
+        case Float16:
+          printf("Float16(0x%04x)\n", (unsigned)lit->value.float16_bits);
+          break;
         case Float:
           printf("Float(%f)\n", (float)lit->value.float_data);
           break;
@@ -214,7 +217,8 @@ void print_tree_helper(ExpressionItem ref, int depth) {
           static const char* null_type_names[] = {
             "Boolean", "Byte", "Short", "Integer", "Long", "Float",
             "Double", "String", "Binary", "Date", "Timestamp", "TimestampNtz",
-            "Decimal", "IntervalYearMonth", "IntervalDayTime",
+            "Decimal", "IntervalYearMonth", "IntervalDayTime", "TimestampNanos",
+            "TimestampNanosNtz", "Float16",
           };
           const size_t null_type_count = sizeof(null_type_names) / sizeof(null_type_names[0]);
           struct NullTypeInfo* nt = &lit->value.null_type;
